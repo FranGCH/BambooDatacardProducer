@@ -1,0 +1,65 @@
+path:
+  /eos/user/f/fcasalin/run3_outputs/HH_DNN/
+
+
+outputDir: 
+ ./hhbbtautau_leptons_2022/
+
+use_syst: False
+# True | False
+# Run with ot without taking the systematics shapes from the root files and producing lnL systematics in the datacards
+
+textfiles:
+# If not specified, the script will build one txt file per category (so one txt file per root file). This is standard practice and they can be combined later using the combine commands
+# If specified needs to be of type str with `<name of the file>.txt`, in that case a single txt datacard will be produced with all categories combined
+# If name includes a `{}` (eg `my_datacard_{}.txt`), then one datacard per category is created but following the convention `my_datacard_{category}.txt`
+
+yamlName: /eos/user/f/fcasalin/run3_outputs/HH_DNN/plots.yml
+# Bamboo plotIt output yaml file name 
+# -> needed so the script can go fetch the cross section, branching ratio, event weight sum to normalise the histograms 
+# In case you have several yaml files (eg, when datadriven is involved), you can include several as a list, just note that if several groups have same name, it will only take it once
+
+era: 
+  - '2022'
+  - '2022EE'
+
+plotIt:
+ legend:
+  position:
+    - 0.7
+    - 0.6
+    - 0.91
+    - 0.91
+  columns: 8
+
+normSyst:
+  lumi:
+    val: 1.01
+
+histConverter: 
+  MuTau_BinaryTransf_Res1b_signal:
+    - Res1b_mutau_MLscore_BT
+  MuTau_BinaryTransf_Res2b_signal:
+    - Res2b_mutau_MLscore_BT
+  MuTau_BinaryTransf_Boosted_signal:
+    - Boosted_mutau_MLscore_BT
+  ETau_BinaryTransf_Res1b_signal:
+    - Res1b_etau_MLscore_BT
+  ETau_BinaryTransf_Res2b_signal:
+    - Res2b_etau_MLscore_BT
+  ETau_BinaryTransf_Boosted_signal:
+    - Boosted_etau_MLscore_BT
+
+# rebin: !include rebin_mutau.yml
+rebin: 
+  2022:
+    !include rebin_lepton22preEE.yml
+  2022EE:
+    !include rebin_lepton22posEE.yml
+
+
+groups:
+  2022: 
+    - !include samples_2022preEE.yml
+  2022EE:
+    - !include samples_2022posEE.yml
