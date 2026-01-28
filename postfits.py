@@ -16,7 +16,7 @@ ROOT.gStyle.SetPadTickY(1)
 ROOT.gStyle.SetPadTickX(1)
 
 class PostfitPlots:
-    def __init__(self,bin_name,output_path,fit_diagnostics_path,processes,fit_type,analysis,eras,categories,header=None,bin_edges=None,labels=None,label_positions=None,plot_options={},unblind=False,show_ratio=False,sort_by_yield=True,yield_table=False,energy='13 TeV',verbose=False):
+    def __init__(self,bin_name,output_path,fit_diagnostics_path,processes,fit_type,analysis,eras,categories,header=None,bin_edges=None,labels=None,label_positions=None,plot_options={},unblind=False,show_ratio=False,sort_by_yield=True,yield_table=False,energy='13.6 TeV',verbose=False):
         """
             Class that performs the postfit plots
 
@@ -172,7 +172,7 @@ class PostfitPlots:
             raise RuntimeError(f'`eras` entry type {type(self._eras)} not understood')
 
         # Get correct lumi format #
-        lumis = {'2016':36.330,'2017':41.530,'2018':59.740,'HL':3000.}
+        lumis = {'2016':36.330,'2017':41.530,'2018':59.740,'HL':3000.,'2022':7.9804,'2022EE':26.6717}
         lumi = 0.
         for era in self._eras:
             if era not in lumis.keys():
