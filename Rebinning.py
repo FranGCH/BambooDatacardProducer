@@ -216,6 +216,7 @@ class Quantile(Rebin):
             raise RuntimeError("Invalid quantiles boundaries ["+",".join([str(q[i]) for i in range(q.shape[0])])+"]")
         if np.any(q[:-1] > q[1:]):
             raise RuntimeError("Quantile edges not increasing ["+",".join([str(q[i]) for i in range(q.shape[0])])+"]")
+        logging.info(f'quantiles list: {q}')
         # Process histograms #
         nph = self._processHist(h)
         nbins = q.shape[0] - 1 
@@ -236,6 +237,7 @@ class Quantile(Rebin):
             nx = self.rebin_method(x[nph.w>0],nph.w[nph.w>0],q)
             idx = np.digitize(nx, nph.e) - 1
             self.ne = np.r_[self.ne,nph.e[idx],nph.e[-1]]
+            logging.info(f'binning: {self.ne}')
             self.ne,counts = np.unique(self.ne,return_counts=True)
             if (counts>1).any():
                 logging.warning(f'There were repetitions in the new binning : {self.ne}')
