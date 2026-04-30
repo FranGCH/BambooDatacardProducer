@@ -1,0 +1,38 @@
+background: &back [TT,ST,W,DY,ggh_hbb,qqh_hbb,VH_hbb,ggh_htt,qqh_htt,VH_htt,TTX,VV,VVV]
+signal: &sign [ggHH_kl_0_kt_1_hbbhtt,ggHH_kl_1_kt_1_hbbhtt,ggHH_kl_2p45_kt_1_hbbhtt,ggHH_kl_5_kt_1_hbbhtt,qqHH_CV_1p74_C2V_1p37_kl_14p4_hbbhtt,qqHH_CV_m0p012_C2V_0p030_kl_10p2_hbbhtt,qqHH_CV_m0p758_C2V_1p44_kl_m19p3_hbbhtt,qqHH_CV_m0p962_C2V_0p959_kl_m1p43_hbbhtt,qqHH_CV_m1p21_C2V_1p94_kl_m0p94_hbbhtt,qqHH_CV_m1p60_C2V_2p72_kl_m1p36_hbbhtt,qqHH_CV_m1p83_C2V_3p57_kl_m3p39_hbbhtt,qqHH_CV_m2p12_C2V_3p87_kl_m5p96_hbbhtt,qqHH_CV_1_C2V_0_kl_1_hbbhtt,qqHH_CV_1_C2V_1_kl_1_hbbhtt]
+
+MuTau_BinaryTransf_Boosted_signal:
+  method: quantile
+  params: 
+    - [0.,0.5,0.9,1.]
+    - *sign
+
+MuTau_BinaryTransf_Res1b_signal:
+  method: quantile
+  params: 
+    - [0.,0.2,0.6,0.8,0.9,1.] # best with 207
+    - *sign
+
+MuTau_BinaryTransf_Res2b_signal:
+  method: quantile
+  params: 
+    - [0.,0.2,0.3,0.6,0.7,0.9,1.] #best for 2022pos with 62
+    - *sign
+
+ETau_BinaryTransf_Boosted_signal:
+  method: quantile
+  params: 
+    - [0.,0.005,0.03,0.2,0.9,1.] 
+    - *sign
+
+ETau_BinaryTransf_Res1b_signal:
+  method: quantile
+  params: 
+    - [0.,0.2,0.5,0.65,0.75,0.77,0.8,0.9,1.] #347
+    - *sign
+
+ETau_BinaryTransf_Res2b_signal:
+  method: quantile
+  params: 
+    - [0.,0.2,0.6,0.65,0.8,0.9,1.]
+    - *sign
