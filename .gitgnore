@@ -1,0 +1,4 @@
+# ignore output directories and files
+__pycache__/
+hhbbtautau*/*
+*.txt
