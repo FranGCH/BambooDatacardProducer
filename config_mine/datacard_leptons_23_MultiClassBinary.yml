@@ -1,0 +1,126 @@
+path:
+  /eos/user/f/fcasalin/run3_outputs/MidTerm_HH_HHH_23MultiClassDNN/
+
+
+outputDir: 
+ ./hhbbtautau_leptons_2023_multiclass_ml_BinaryScore/
+
+use_syst: False
+# True | False
+# Run with ot without taking the systematics shapes from the root files and producing lnL systematics in the datacards
+textfiles:
+# If not specified, the script will build one txt file per category (so one txt file per root file). This is standard practice and they can be combined later using the combine commands
+# If specified needs to be of type str with `<name of the file>.txt`, in that case a single txt datacard will be produced with all categories combined
+# If name includes a `{}` (eg `my_datacard_{}.txt`), then one datacard per category is created but following the convention `my_datacard_{category}.txt`
+
+yamlName: /eos/user/f/fcasalin/run3_outputs/MidTerm_HH_HHH_23MultiClassDNN/plots.yml
+# Bamboo plotIt output yaml file name 
+# -> needed so the script can go fetch the cross section, branching ratio, event weight sum to normalise the histograms 
+# In case you have several yaml files (eg, when datadriven is involved), you can include several as a list, just note that if several groups have same name, it will only take it once
+
+era: 
+  - '2023'
+  - '2023BPix'
+
+plotIt:
+ legend:
+  position:
+    - 0.7
+    - 0.6
+    - 0.91
+    - 0.91
+  columns: 8
+
+normSyst:
+  lumi:
+    val: 1.01
+
+histConverter:
+  EleTau_0bh0h_DNN:
+    - etau_0bh0h_MLscore_BT
+  EleTau_0bh1h_DNN:
+    - etau_0bh1h_MLscore_BT
+  EleTau_1bh0h_DNN:
+    - etau_1bh0h_MLscore_BT
+  MuonTau_0bh0h_DNN:
+    - mutau_0bh0h_MLscore_BT
+  MuonTau_1bh0h_DNN:
+    - mutau_1bh0h_MLscore_BT
+  MuonTau_0bh1h_DNN:
+    - mutau_0bh1h_MLscore_BT
+
+
+# rebin: !include rebin_mutau.yml
+rebin:
+  2023:
+    EleTau_0bh1h_DNN:
+      method: quantile
+      params:
+        - [0.,0.3,0.5,0.6,0.65,0.9,1.] 
+        - &sign [ggHH_kl_0_kt_1_hbbhtt,ggHH_kl_1_kt_1_hbbhtt,ggHH_kl_2p45_kt_1_hbbhtt,ggHH_kl_5_kt_1_hbbhtt,qqHH_CV_1p74_C2V_1p37_kl_14p4_hbbhtt,qqHH_CV_m0p012_C2V_0p030_kl_10p2_hbbhtt,qqHH_CV_m0p758_C2V_1p44_kl_m19p3_hbbhtt,qqHH_CV_m0p962_C2V_0p959_kl_m1p43_hbbhtt,qqHH_CV_m1p21_C2V_1p94_kl_m0p94_hbbhtt,qqHH_CV_m1p60_C2V_2p72_kl_m1p36_hbbhtt,qqHH_CV_m1p83_C2V_3p57_kl_m3p39_hbbhtt,qqHH_CV_m2p12_C2V_3p87_kl_m5p96_hbbhtt,qqHH_CV_1_C2V_0_kl_1_hbbhtt,qqHH_CV_1_C2V_1_kl_1_hbbhtt]
+    EleTau_1bh0h_DNN:
+      method: quantile
+      params:
+        - [0.,0.001,0.01,0.1,0.3,0.75,1.] 
+        - *sign
+
+    EleTau_0bh0h_DNN:
+      method: quantile
+      params:
+        - [0.,0.3,0.5,0.6,0.65,0.75,0.8,0.85,0.9,1.] 
+        - *sign
+    MuonTau_0bh0h_DNN:
+      method: quantile
+      params:
+        - [0.,0.3,0.5,0.6,0.65,0.75,0.77,0.8,0.85,0.9,1.] 
+        - *sign
+
+    MuonTau_0bh1h_DNN:
+      method: quantile
+      params:
+        - [0.,0.3,0.5,0.6,0.65,0.75,0.9,1.] 
+        - *sign
+    MuonTau_1bh0h_DNN:
+      method: quantile
+      params:
+        - [0.,0.001,0.01,0.1,0.3,0.75,1.]  
+        - *sign
+  2023BPix:
+    EleTau_0bh1h_DNN:
+        method: quantile
+        params:
+          - [0.,0.3,0.5,0.6,0.65,0.9,1.] 
+          - *sign 
+    EleTau_1bh0h_DNN:
+      method: quantile
+      params:
+        - [0.,0.001,0.01,0.1,0.3,0.75,1.] 
+        - *sign
+
+    EleTau_0bh0h_DNN:
+      method: quantile
+      params:
+        - [0.,0.3,0.5,0.6,0.65,0.75,0.8,0.85,0.9,1.] 
+        - *sign
+    MuonTau_0bh0h_DNN:
+      method: quantile
+      params:
+        - [0.,0.3,0.5,0.6,0.65,0.75,0.77,0.8,0.85,0.9,1.] 
+        - *sign
+
+    MuonTau_0bh1h_DNN:
+      method: quantile
+      params:
+        - [0.,0.3,0.5,0.6,0.65,0.75,0.9,1.] 
+        - *sign
+    MuonTau_1bh0h_DNN:
+      method: quantile
+      params:
+        - [0.,0.01,0.05,0.1,0.3,0.75,1.]  
+        - *sign
+
+groups:
+  2023: 
+    - !include samples_2023.yml
+  2023BPix:
+    - !include samples_2023BPix.yml
